@@ -1,2 +1,39 @@
-first line
-second line, edited in github
+mkdir pgm456
+cd pgm456
+git config --global user.name "yourname"
+git config --global user.email "yourmail@gmail.com"
+git clone https://github.com/yourusername/yourrepo.git
+cd yourrepo
+dir
+git log --oneline
+
+Program 5: fetch and rebase
+
+First edit file1.txt directly on the GitHub website and commit it, so the remote is ahead of you. Then:
+
+git fetch origin
+git rebase origin/main
+git checkout -b fb1
+file1.txt
+git add file1.txt
+git commit -m "fb1 changes"
+
+Now change a different line of file1.txt on GitHub again, then:
+
+git fetch origin
+git rebase origin/main
+git log --oneline
+
+If it says CONFLICT, open file1.txt, delete the <<<<<<<, ======= and >>>>>>> lines (keep the text you want), save, then:
+
+git add file1.txt
+git rebase --continue
+
+Close the editor window if one opens.
+
+Program 6: merge with a custom message
+
+git push origin fb1
+git checkout main
+git merge fb1 --no-ff -m "Merge feature-branch into master"
+git log --oneline --graph
